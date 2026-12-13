@@ -6,7 +6,7 @@ Hanyong Wang
 
 [WilsonPointwise](paper/WilsonPointwise.pdf) ([LaTeX](paper/WilsonPointwise.tex)) is the main manuscript. [WilsonDecay](paper/WilsonDecay.pdf) ([LaTeX](paper/WilsonDecay.tex)) is the companion manuscript on finite-parameter and coupling-window estimates.
 
-## Lean 4
+## Partial Lean 4 formalization
 
 The accompanying Lean project uses Lean 4.33.1 and a pinned mathlib revision.
 
@@ -22,4 +22,6 @@ lake build
 
 [`Wilson.Pointwise`](lean/Wilson/Pointwise.lean) defines the periodic SU(2) model with the product Haar law, proves the plaquette and cell energy identities, and verifies the spectral pairing, Gaussian covariance row bound, finite-box averaging comparison, and removal of the time average. `periodicConclusion_of_transfer` gives the spatially uniform normalized pointwise decay statement for the Wilson covariances from its stated transfer, local comparison, averaging, and variance inputs.
 
-Open steps for the pointwise manuscript include the Wilson transfer and covariance-trace construction, the pressure and variance estimates, the local Gaussian limit, and the infinite-time vacuum passage.
+[`Wilson.Pressure`](lean/Wilson/Pressure.lean) proves convexity and the derivative formula for the log partition function of a bounded action. It identifies the tilted law with the periodic Wilson measure and proves convergence of the scaled mean action per site to `9/2` from convergence of the Wilson pressure increments.
+
+Open steps for the pointwise manuscript include the free-box pressure increment and seam estimates, the Wilson transfer and covariance-trace construction, the variance bound and local Gaussian limit, and the infinite-time vacuum passage.
