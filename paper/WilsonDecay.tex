@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{teal}{HTML}{00645D}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Hanyong Wang}\fancyhead[R]{\small Wilson energy correlations}\fancyfoot[C]{\thepage}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{teal}\small\sffamily RESEARCH NOTE \quad 13 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries Local Wilson energy correlations\\[3pt] at fixed physical separation}\\[9pt]
+Hanyong Wang
+\end{center}
+\begin{abstract}
+For the isotropic four-dimensional $SU(2)$ Wilson measure we bound two normalized local correlations uniformly in the periodic volume. At separation $k$ with $2k<N$ the time difference of a unit-cell energy has correlation at most $3/(2(k-1))$ in absolute value for every coupling. For the undifferenced energy we obtain a bound of order $b\log(2b)/(\delta k)$ averaged over a coupling interval $[b,b+\delta]$. The argument uses positivity of the transfer in each coordinate direction, a susceptibility estimate and a one-link variance lower bound. The estimates concern bare lattice observables. Neither gives a continuum mass gap.
+\end{abstract}
+
+\section{A local scalar and two bounds}
+Use a rectangular periodic lattice with four side lengths at least four, time length $N$, and $V$ sites in total. Put independent normalized Haar measures on the positively oriented links and weight their product by $Z^{-1}\exp(-\beta S)$, where
+\[
+ s_p=1-\tfrac12\operatorname{Tr} U_p,\qquad
+ S=\sum_p s_p,\qquad E_x=\tfrac14\sum_{p\text{ a square face of }x+[0,1]^4}s_p.
+\]
+Each unit cell has 24 square faces and each unoriented plaquette belongs to four cells. Thus $\sum_x E_x=S$ and $0\le E_x\le12$. Averaging all faces ensures invariance under reflection about the center of the cell in any coordinate. Define $D_x=E_{x+e_0}-E_x$ with $e_0$ the time step. For $F=E,D$ put
+\[
+ R_F(k)=\max_{\mathbf r}
+ \frac{|\Cov_\beta(F_0,F_{(k,\mathbf r)})|}{\Var_\beta(F_0)},\qquad
+ e(\beta)=\E_\beta S/V,\quad \chi(\beta)=\Var_\beta(S)/V=-e'(\beta).
+\]
+Both variances are positive by full support and nonconstancy. The dependence on the box is suppressed.
+
+\begin{thm}\label{thm}
+For $2\le k$ with $2k<N$ and $\beta\ge0$,
+\[
+ R_D(k)\le \frac{3}{2(k-1)},\qquad
+ R_E(k)\le \frac{\chi(\beta)}{k\Var_\beta(E_0)}.
+\]
+There are absolute $b_0,C>0$ such that for $b\ge b_0$, $0<\delta\le b$,
+\begin{equation}\label{window}
+ \frac1\delta\int_b^{b+\delta}R_E(k)\,d\beta
+ \le \frac{C b\log(2b)}{\delta k}.
+\end{equation}
+The same conclusions hold for the infinite-time vacuum at each fixed spatial size, with the susceptibility interpreted as the zero-momentum time sum.
+\end{thm}
+
+\section{Transfer positivity and directional summation}
+We give the transfer argument explicitly. In any chosen coordinate direction write $X,Y$ for successive transverse link configurations. Let $T$ have the usual symmetric kernel obtained by integrating the intervening longitudinal links, including half the spatial action on each endpoint. It is a positive semidefinite compact operator. Indeed the temporal part after setting the longitudinal links to one is a tensor product of convolutions by
+$\exp(\beta\operatorname{Tr}(g)/2)$ up to constants. Each convolution is positive since the power series is a positive combination of characters of tensor powers of the defining representation. The integrations restore the orthogonal gauge projection, which commutes with the convolution product. Multiplication by the positive endpoint half-weights on both sides preserves positivity. This is the Wilson transfer construction \cite{luscher,os}. The kernel is continuous and strictly positive.
+
+Let $F$ be any real linear combination of centered cell energies in a single layer normal to that direction. Insert $F$ into the same one-step integral, obtaining a symmetric bounded-kernel operator $J$ by layer reflection. With $m$ the length of this direction and $1\le j<m$, the connected correlation of $F$ with its translate by $j$ is
+\begin{equation}\label{trace}
+ \frac{\operatorname{Tr}(JT^{j-1}JT^{m-j-1})}{\operatorname{Tr}T^m}
+ =\frac{\sum_{a,c}|J_{ac}|^2\lambda_a^{j-1}\lambda_c^{m-j-1}}
+ {\sum_a\lambda_a^m}.
+\end{equation}
+Here $\lambda_a\ge0$ are the eigenvalues of $T$ and $0^0=1$. Distinct adjacent layers share endpoint variables only, so the same formula holds at $j=1$. The insertion is Hilbert--Schmidt. No trace formula at $j=0$ is needed.
+
+Let $C_j$ denote the spatial matrix with entries $\Cov(E_{(0,x)},E_{(j,y)})$ in the time direction, and write $c_j=C_j(0,0)$. Reflection gives symmetry. Formula \eqref{trace} shows that $C_j$ is positive semidefinite for $1\le j<N$, and decreases in the matrix order up to $\lfloor N/2\rfloor$. For the latter, pair the two summands with indices exchanged. For $a\ge b\ge0$ the difference of the paired weights at $j$ and $j+1$ is
+\[
+ (a-b)(ab)^{j-1}(a^{N-2j-1}-b^{N-2j-1})\ge0
+\]
+in the required range. Thus $|C_j(0,x)|\le c_j$.
+
+For the susceptibility, first sum only along the time line through the origin. Its sum of covariances with $E_0$ equals the variance of the line sum divided by its length. Enlarge this line to a plane by adding all translates in a second coordinate. The distinct parallel line sums have nonnegative mutual covariance by \eqref{trace} in that coordinate. The variance per site therefore cannot decrease. Repeat for the last two directions, each time using the entire previous sum as the insertion in one transverse layer. Consequently
+\[
+ k c_k\le \sum_{j=0}^{N-1} c_j\le \chi(\beta).
+\]
+This proves the pointwise energy estimate without assuming positivity of covariances at arbitrary oblique displacements.
+
+\section{Time differences}
+For $2\le k\le\lfloor N/2\rfloor$, set $Q_k=C_{k-1}-2C_k+C_{k+1}$. The covariance matrix of $D$ between layers $0,k$ is $-Q_k$. In \eqref{trace} the weights for $Q_k$ become
+\[
+ (\lambda_a-\lambda_c)^2\lambda_a^{k-2}\lambda_c^{N-k-2}.
+\]
+They are nonnegative, and pairing shows $Q_k$ decreases up to the midpoint by the same argument as before. Thus the largest absolute entry is the common diagonal $q_k$. Telescoping gives
+\[
+ (k-1)q_k\le\sum_{j=2}^k q_j
+ =c_1-c_2+c_{k+1}-c_k.
+\]
+For $2k<N$ this is at most $c_1-c_2$, with $c_{k+1}=c_k$ at the odd midpoint.
+For even $N$ and $k=N/2$ the final difference instead equals $c_{k-1}-c_k$. In this case $q_k=2(c_{k-1}-c_k)$, so
+$(k-3/2)q_k\le c_1-c_2$ and the bound on $R_D$ then has denominator $2k-3$.
+Stationarity and the $L^2$ triangle inequality give
+$c_0-c_2\le4(c_0-c_1)$, whence $c_1-c_2\le3(c_0-c_1)$.
+Division by $\Var D_0=2(c_0-c_1)$ proves the claimed bound with the indicated midpoint convention.
+
+\section{Uniform estimates for the normalization}
+For $\beta\ge1$, restrict all links to geodesic distance $\le\beta^{-1/2}$ from the identity on the unit three-sphere. The Haar probability per link is at least $c\beta^{-3/2}$ by the radial volume element $\sin^2 r\,dr$. Each plaquette has distance at most $4/\sqrt\beta$ and $s_p\le8/\beta$. There are $4V$ links and $6V$ plaquettes, so
+\[
+ Z(\beta)\ge e^{-48V}(c\beta^{-3/2})^{4V},\qquad
+ e(\beta)\le-\frac{\log Z(\beta)}{\beta V}
+      \le C_1\frac{\log(2\beta)}{\beta}.
+\]
+The second inequality uses $Z(0)=1$ and monotonicity of $e$.
+
+\begin{lem}\label{noise}
+If $U\in S^3$ has density proportional to $\exp(h\cdot U)$ relative to uniform measure, then
+$\Var(v\cdot U)\ge c_2 |v|^2/(1+|h|)^2$ for all $v\in\R^4$.
+\end{lem}
+\begin{proof}
+Rotate $h$ to the first axis and put $r=|h|$. For $r\le4$ use compactness and strict positivity of variance for every unit vector. Otherwise $Y=1-U_1$ has density proportional to $e^{-ry}\sqrt{y(2-y)}$ on $[0,2]$. The normalizing integral is at most $C r^{-3/2}$ by extending the bound $\sqrt{2y}$ to infinity. Each of $[1/(2r),1/r]$ and $[2/r,3/r]$ contributes at least $c r^{-3/2}$. Using two independent copies gives $\Var Y\ge c/r^2$. Each transverse variance is $\E[Y(2-Y)]/3\ge c/r$ and cross covariances vanish by symmetry.
+\end{proof}
+
+Condition on every link except a fixed edge of the cell. In unit quaternion coordinates the six incident plaquette traces divided by two are $v_j\cdot U$ with $|v_j|=1$ and $v_j$ exterior-measurable, since inversion and left or right multiplication are orthogonal maps. Thus $|h|\le6\beta$ in Lemma~\ref{noise}. Exactly three of the incident faces belong to the cell. Index them first and put $v=(v_1+v_2+v_3)/4$. Then $E_0$ is a conditional constant minus $v\cdot U$ and
+\[
+ \E|v|\ge \E(v\cdot U)=\tfrac34-\tfrac14\sum_{j=1}^3\E s_{p_j}
+ \ge \tfrac34-e(\beta).
+\]
+The last inequality uses nonnegativity and $\E E_0=e(\beta)$. Total variance and Jensen give $\Var E_0\ge c_3/(1+\beta)^2$ for all sufficiently large $\beta$, uniformly in all lengths. The pointwise estimate now implies
+\[
+ \int_b^{b+\delta} R_E(k)\,d\beta
+ \le \frac{C_4 b^2}{k}\int_b^{b+\delta}\chi(\beta)\,d\beta
+ \le \frac{C_4 b^2}{k}e(b).
+\]
+This proves \eqref{window}.
+
+\section{Fixed physical separation and scope}
+At fixed spatial volume strict positivity and compactness give a simple maximal transfer eigenvalue separated from the rest. Sending $N$ to infinity gives the stationary vacuum by the spectral expansion. For each fixed $\beta$ the spectral ratios away from the vacuum are bounded by some $r<1$, so the time correlations of the centered spatial sum have geometric tails in the distance to the nearer end of the periodic time interval. Indeed in \eqref{trace} every term except the vacuum pair contains a subleading eigenvalue, and the finite-time centering differs from vacuum centering by $O(r^{N-2})$ by the trace expansion. Thus $\chi$ converges to the two-sided spatially summed susceptibility. The window estimate passes by Fatou. No volume-uniform spectral gap was used.
+
+Fix $\tau>0$ and $k=\lceil\tau/a\rceil$ with $N\ge2k+1$ or infinite time. The bound on $D$ is $O(a/\tau)$ at every coupling. If $b\to\infty$, $0<\delta\le b$ and
+\[
+                 a b\log(2b)/\delta \longrightarrow 0,
+\]
+then $R_E(k)$ tends to zero in window mean for any choice of spatial sizes fixed within each window. For example take $b$ proportional to $\log(1/a)$ and $\delta=b^{-1}$. For any $\epsilon>0$, the fraction of the window where $R_E(k)>\epsilon$ is at most $C b\log(2b)/(\epsilon\delta k)$. This does not select a prescribed running coupling.
+The spacing here labels the separation in lattice steps. No matching of the physical scale as $\beta$ varies is assumed.
+
+The scalar bound would become pointwise along a prescribed sequence if $\chi(\beta)/\Var(E_0)=o(k)$ there. This is a remaining estimate. Time differencing suppresses spectral weight near ratio one. Decay for $D$ therefore cannot by itself exclude light modes. Even decay of the normalized bare scalar need not imply decay of a renormalized continuum field. These results concern vacuum correlations, not a uniform estimate over pinned slab boundaries. They do not establish a mass gap.
+
+\paragraph{Provenance.} This note grew out of the local-response question for the neutral Wilson transfer. OpenAI Codex assisted with derivation and writing. No priority claim is made.
+\begin{thebibliography}{9}
+\bibitem{luscher} M. L\"uscher, Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories, Commun. Math. Phys. \textbf{54} (1977), 283--292.
+\bibitem{os} K. Osterwalder and E. Seiler, Gauge field theories on a lattice, Ann. Phys. \textbf{110} (1978), 440--471.
+\end{thebibliography}
+\end{document}

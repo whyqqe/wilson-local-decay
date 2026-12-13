@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{teal}{HTML}{00645D}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Hanyong Wang}\fancyhead[R]{\small Weak-coupling decay of the Wilson cell energy}\fancyfoot[C]{\thepage}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\rank}{rank}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{teal}\small\sffamily RESEARCH DRAFT \quad 13 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries Pointwise decorrelation of the bare cell energy\\[3pt] in four-dimensional Wilson theory}\\[9pt]
+Hanyong Wang
+\end{center}
+\begin{abstract}
+We study periodic $SU(2)$ Wilson theory at weak coupling. We prove decay of the normalized connected correlation of the elementary four-cell energy at any diverging time separation up to half the time period, uniformly in spatial displacement. We assume even side lengths at least $\lceil(\log\beta)^2\rceil$. The result is pointwise in the coupling. A free-box comparison fixes the leading mean action, a chessboard estimate gives uniform moments, and interior variations identify Gaussian fluctuations carrying all but a boundary order of the expected action on large fixed boxes. Transfer positivity converts a time average to a pointwise estimate. The observable is bare and shrinks in physical size. The result does not imply a continuum mass gap.
+\end{abstract}
+
+\section{Statement}
+Use normalized Haar measure per positive link of a four-dimensional rectangular torus. Write $N$ for the time length, $V$ for the number of sites, and use the density $Z_\beta^{-1}\exp(-\beta S)$, where
+\[
+ s_p=1-\tfrac12\operatorname{Tr} U_p,\qquad S=\sum_p s_p,\qquad
+ E_x=\tfrac14\sum_{p\subset x+[0,1]^4}s_p.
+\]
+Each unoriented plaquette is counted once in $S$ and each cell has 24 square faces. Thus $\sum_x E_x=S$. Write $Y_x=\beta E_x$.
+
+\begin{thm}\label{main}
+Let $\beta\to\infty$ along any sequence of even-sided tori whose minimum side is at least $\lceil(\log\beta)^2\rceil$. For any integers $k\to\infty$ with $k\le N/2$,
+\[
+ \max_{\mathbf r}\big|\Cov(Y_0,Y_{(k,\mathbf r)})\big|\longrightarrow0,
+ \qquad \liminf\Var(Y_0)>0.
+\]
+Consequently the same decay holds after division by $\Var(Y_0)$.
+In particular one may set $k=\lceil\tau/a\rceil$ for any fixed $\tau>0$ as $a\downarrow0$ if the stated size and time conditions hold. The result also holds in the infinite-time vacuum at finite spatial sizes growing as specified.
+\end{thm}
+The limits do not involve an average over $\beta$. No relation between $\beta$ and $a$ is required beyond the hypotheses. We use transfer positivity as in \cite{luscher,os} and the small-field free-energy strategy of \cite{chatt}. We give the $SU(2)$ argument explicitly, including the local fluctuation estimate.
+
+\section{Pressure increments}
+We first prove, for each fixed $s>0$,
+\begin{equation}\label{pressure}
+ \frac{\log Z_{s\beta}-\log Z_\beta}{V}
+   =-\tfrac92\log s+o(1).
+\end{equation}
+All comparisons in this section are uniform in the indicated tori. Partition the vertices in each direction into consecutive intervals with lengths between $l=\lceil(\log\beta)^2\rceil$ and $2l$, using the same partition at both couplings. Their products are disjoint free boxes. In a box $B$ let $v,e$ count its vertices and internal edges. Drop plaquettes crossing boxes for an upper bound. For a direction with just one interval, edges wrapping across the chosen seam are still crossing edges. There are $O(V/l)$ crossing edges and plaquettes.
+
+\paragraph{Tree coordinates.}
+Fix a spanning tree in each box. Gauge fixing sets tree links to one and leaves independent Haar coordinates on the other links before weighting. Indeed, rooted tree transports are Haar changes of variables along the tree, and left and right translations preserve Haar on every other link. Work in unit quaternions $U=(\sqrt{1-|x|^2},x)$ near the identity. On non-tree links the local measure is $c_H(1-|x|^2)^{-1/2}dx$ with constant $c_H$.
+Put $r=3(e-v+1)$ and let $D$ be the linear plaquette curl on these $r$ real coordinates, extended by zero on tree edges. Write $Q=D^*D$. It is positive definite because the box is contractible and an exact one-form vanishing on a tree is zero. Its largest eigenvalue is bounded by an absolute constant by bounded incidence, and $\|Q^{-1}\|\le C l^C$.
+
+Here and below the last polynomial bounds follow from a concrete loop argument. A non-tree coordinate is a tree loop of length at most $2v+1$. Sort the oriented steps by coordinate axis using at most $(2v+1)^2$ adjacent interchanges of steps on different axes. Each interchange uses a square of the box, since the axes are independent. Within each axis the path then cancels by backtracking. The linear loop sum is bounded by $(2v+1)^2$ times the largest curl. In the group, bi-invariance gives the same bound for distance from one using the largest plaquette distance, since each replacement inserts a conjugate plaquette or its inverse.
+
+\paragraph{Free integral.}
+Write $u=\beta$ or $s\beta$. Under the free Gibbs law,
+$\E_u S_B=O(v\log u/u)$ by convexity of $\log Z_B$ and restriction of all links to a ball of radius $u^{-1/2}$. Indeed the ball costs at most $C+\tfrac32\log u$ per link in negative log probability and the action times $u$ there is $O(v)$. Markov's inequality shows that $S_B\le u^{-4/5}$ with probability $1-o(1)$ uniformly per box. On this event the loop argument puts all coordinates within $C l^C u^{-2/5}$ of zero, since distance squared is bounded by a constant times $s_p$. Taylor expansion gives
+\[
+ u S_B=\tfrac u2\|Dx\|^2+o(1),\qquad
+ d\mu=c_H^{r/3}\exp(o(1))\,dx.
+\]
+Indeed each plaquette error is $O(\max |x|^3)$ and any fixed power of $l$ is negligible compared with $u^{1/5}$. The same approximations hold throughout the smaller cube $\|x\|_\infty\le u^{-2/5}$. Thus the free integral is at most $(1+o(1))$ times
+\[
+ J_B(u)=c_H^{r/3}(2\pi/u)^{r/2}(\det Q)^{-1/2}.
+\]
+
+\paragraph{Lower bound with seams.}
+Perform the tree gauge changes on the full torus, translating every crossing link as well. Restrict each crossing link to distance $u^{-1}$ of one. Restrict every non-tree edge lying in a boundary face of a box to coordinate size at most $u^{-1}$ and all other free coordinates to size $u^{-2/5}$. All crossing plaquettes now have $u s_p=O(u^{-1})$ because their noncrossing edges lie in boundary faces. The crossing Haar cost is $O((V/l)\log u)$ in negative logarithms.
+
+Here is the corresponding cost inside a box. In the centered Gaussian with covariance $Q^{-1}/u$, let $m=O(v/l)$ count the boundary coordinates. All eigenvalues of the marginal covariance lie between $c/u$ and $C l^C/u$ by the bounds on $Q$. Integrating its density over $[-u^{-1},u^{-1}]^m$ costs at most $C m\log u$ in negative logarithms. Conditional on any such boundary vector, the other coordinates have mean of norm at most $C l^C/u$ by Gaussian regression, and variances at most $C l^C/u$. A union bound on Gaussian tails puts them within $u^{-2/5}$ with probability $1-o(1)$. The Taylor comparison therefore bounds the restricted integral below by $J_B(u)\exp(-Cm\log u-o(1))$.
+Combining both bounds gives
+\[
+ V^{-1}\log Z_u=V^{-1}\sum_B\log J_B(u)+o(1)
+\]
+since $\log u/l=o(1)$. In the difference the determinants cancel, and $\sum_B r=9V+O(V/l)$. This proves \eqref{pressure}. By convexity in $s$ and difference quotients on both sides of $1$ we obtain
+\begin{equation}\label{mean}
+ \E_\beta Y_0=\beta\,\E_\beta S/V\longrightarrow9/2.
+\end{equation}
+
+\section{Uniform integrability and local noise}
+For any $0<h<1$, site-plane reflection gives
+\begin{equation}\label{chess}
+ \E_\beta e^{hY_0}\le
+  \big(Z_{(1-h)\beta}/Z_\beta\big)^{1/V}=O_h(1).
+\end{equation}
+Here is a proof. For a set of cells $A$ put $F(A)=\E\exp(h\sum_{x\in A}Y_x)$ and $M=F(\text{all})^{1/V}$. Across opposite parallel vertex planes, condition on the links in the planes. The two halves are independent mirror copies, because the action is a sum of cell energies and the planes separate the remaining link sets. Reflected traces agree for $SU(2)$. Cauchy--Schwarz bounds $F(A)^2$ by the product for the two patterns formed by reflecting each half to fill the lattice. The two new cardinalities sum to $2|A|$, so the same inequality holds for $F(A)M^{-|A|}$. Among maximizing patterns choose one with the fewest disagreeing nearest-neighbor cell pairs. A separating plane through any such disagreement, together with its opposite, would give two maximizing patterns whose average number of disagreements is strictly smaller, because seam disagreements disappear. Hence the maximum is one. Apply \eqref{pressure} to conclude.
+
+In particular $\beta s_p$ has uniformly bounded moments of every fixed order since $\beta s_p\le4Y_x$ for an incident cell. We also have $\liminf\Var Y_0>0$. To see this, condition on all links except an edge of the cell. The six incident normalized traces are $v_j\cdot U$ with exterior-measurable unit vectors in $\R^4$. Thus $U\in S^3$ has density proportional to $e^{h'\cdot U}$ with $|h'|\le6\beta$. For this law
+\[
+ \Var(v\cdot U)\ge c |v|^2/(1+|h'|)^2.
+\]
+Indeed rotate $h'$ to the first axis and let $r=|h'|\ge4$. Then $y=1-U_1$ has density proportional to $e^{-ry}\sqrt{y(2-y)}$ on $[0,2]$. Its integral before normalization is at most $C r^{-3/2}$ and both $[1/(2r),1/r]$ and $[2/r,3/r]$ have probability bounded below. Hence the longitudinal variance is at least $c/r^2$, and transverse variances equal $\E[y(2-y)]/3\ge c/r$. Bounded $r$ follows by compactness.
+For the three incident faces in the cell set $v=(v_1+v_2+v_3)/4$. The conditional random part of $E_0$ is $-v\cdot U$ and $\E|v|\ge3/4-\E E_0$ by nonnegativity. Now use \eqref{mean}, total variance and Jensen's inequality.
+
+\section{A finite-box Gaussian projection}
+Fix a separate test box $B=[0,m-1]^4$ in lattice coordinates. Here $m$ is fixed as $\beta$ grows and is sent to infinity only at the end. Choose a tree containing a spanning tree of the boundary one-skeleton (the union of the edges in the boundary faces). Extend it to a spanning tree of $B$. Fix the tree on the full lattice as above. In this gauge put
+\[
+ X_p^{(\beta)}=\sqrt\beta\,\operatorname{Im}_{\mathbb H} U_p\in\R^3
+ \quad(p\subset B),
+\]
+where the imaginary part is the quaternion vector and a single orientation and base corner are fixed per plaquette. The moment bounds and the loop argument imply that every internal link is within $O_{L^r,m}(\beta^{-1/2})$ of one for each fixed finite $r$. Also
+\[
+ |X_p^{(\beta)}|^2=2\beta s_p-\beta s_p^2 .
+\]
+Along any subsequence extract a further joint distributional limit $X$ of these finitely many variables. All polynomial moments converge by \eqref{chess}. Each $Y_x$ for a cell in $B$ converges jointly in law and moments to
+\[
+                 Z_x(X)=\tfrac18\sum_{p\subset x+[0,1]^4}|X_p|^2.
+\]
+
+Let $W$ be the image under the linear curl of all $\R^3$-valued edge cochains vanishing on boundary edges of $B$. Use the standard Euclidean scalar product on the face coordinates. Denote orthogonal projection onto $W$ by $P$.
+
+\begin{lem}
+$PX$ is a centered Gaussian with covariance $P$, and
+$\E\|(1-P)X\|^2\le C m^3$ with an absolute constant.
+\end{lem}
+\begin{proof}
+Every curl in $W$ can be obtained from non-tree edges off the boundary. Indeed subtract the gradient of the potential obtained by summing the cochain along the rooted tree from a boundary root. The potential vanishes on the entire boundary since the tree there is connected. This makes the cochain zero on the tree without changing the curl or its boundary condition.
+
+For a remaining non-tree edge $e$ off the boundary, all incident plaquettes lie in $B$. Vary the link by left multiplication by $\exp(tu/\sqrt\beta)$, for a unit imaginary quaternion $u$, and write $\partial$ for the derivative at zero. The link is a free Haar coordinate after tree fixing. Write $w$ for the curl of the cochain equal to $u$ on this edge only. Then
+\[
+ \partial X^{(\beta)}=w+o_{L^r}(1),\qquad
+ \partial(\beta S)=\langle w,X^{(\beta)}\rangle+o_{L^r}(1).
+\]
+In fact the differentiated plaquette is $\beta^{-1/2}u_pU_p$ with $u_p$ a conjugate of $\pm u$ by a product of local links. Its sign is the incidence sign. The conjugating factors approach one in every $L^r$. The negative scalar part of $u_pU_p$ is $u_p\cdot\operatorname{Im}_{\mathbb H}U_p$. This proves the two formulas, including for a reversed occurrence of the link.
+
+Haar integration by parts against a smooth function $\phi$ with bounded value and derivatives, followed by the limit, gives
+\[
+ \E\,\partial_w\phi(X)=\E\,\phi(X)\langle w,X\rangle\qquad(w\in W)
+\]
+by linearity. For $\phi(x)=e^{it\langle w,x\rangle}$ this says the characteristic function has derivative $-t\|w\|^2$ times itself. Consequently $PX$ is standard Gaussian on $W$.
+
+There are $4(m-1)m^3$ edges and $m^4$ vertices. The kernel of curl on all edges consists of gradients, by the same square sorting argument. Removing boundary edge columns costs only $O(m^3)$ dimensions. With three colors,
+\[
+ \rank P\ge9m^4-Cm^3.
+\]
+On the other hand the expectation of the sum of $s_p$ in the test box is $(m-1)^2m^2\E E_0$ by translation in each orientation. Hence by \eqref{mean},
+\[
+ \E\|X\|^2=9(m-1)^2m^2,\qquad
+ \E\|(1-P)X\|^2=\E\|X\|^2-\rank P\le C m^3 .
+\]
+No independence of the remainder is required.
+\end{proof}
+
+\section{Time averaging and removal of the average}
+Write $Y'_x=Z_x(PX)$ and $Z_x=Z_x(X)$. Each has uniformly bounded moments of fixed order independent of $m$ by \eqref{chess} and Gaussianity with $P\le I$. For a cell $x$ let
+$h_x=\E\sum_{p\subset x+[0,1]^4}|((1-P)X)_p|^2$.
+The lemma gives $\sum_x h_x\le C m^3$. Factoring differences of squares and using Cauchy--Schwarz gives
+\begin{equation}\label{compare}
+ |\Cov(Z_x,Z_y)-\Cov(Y'_x,Y'_y)|
+      \le C(\sqrt{h_x}+\sqrt{h_y}).
+\end{equation}
+For example a term in the difference of the second moments is bounded by the $L^2$ norm of the residual times the $L^2$ norm of the sum of the two local vector norms multiplied by the other energy. The latter is bounded by the sixth moment bounds on face vectors. The products of means obey the same estimate.
+
+Let $I_x$ index the scalar face coordinates of cell $x$. Wick's formula yields
+\[
+ \Cov(Y'_x,Y'_y)=\frac1{32}\sum_{i\in I_x,j\in I_y}P_{ij}^2,\qquad
+ \sum_{y\subset B}\Cov(Y'_x,Y'_y)\le C.
+\]
+Indeed each coordinate occurs in at most four cells, and $\sum_j P_{ij}^2=P_{ii}\le1$. Here and in the following sums the indices of cells refer to cells wholly in the test box.
+
+Take $h=\lfloor m/3\rfloor$ and average over $1\le j\le h$ and cells $x$ with all lower-corner coordinates in $\{0,\ldots,h-1\}$. Put $y=x+je_0$. For fixed $j$ the map $x\mapsto y$ is injective. Thus the mean error in \eqref{compare} is $O(m^{-1/2})$ by Cauchy--Schwarz. The mean Gaussian covariance is $O(1/h)$ by the row bound. Translation invariance of the original energies gives
+\begin{equation}\label{ave}
+ \limsup_{\beta\to\infty}\frac1h\sum_{j=1}^h
+ \Cov(Y_0,Y_{je_0})\le C(m^{-1/2}+h^{-1}).
+\end{equation}
+This holds along every allowed sequence since every further limit for fixed $m$ obeys the same bound.
+
+To conclude, let $C_j$ be the matrix of covariances between spatial translates of $Y$ at times $0,j$. For any real linear combination of centered cell energies in one layer, its insertion in the symmetric one-step transfer gives a symmetric integral operator $J$ by time reflection. The Wilson transfer $T$ is positive semidefinite. In temporal gauge its central convolution has kernel built from $e^{\beta\operatorname{Tr}(g)/2}$, a positive sum of characters of tensor powers. Integrating the temporal links restores the commuting gauge projection, and the spatial half-weights multiply on both sides. In a transfer eigenbasis the quadratic form of $C_j$ is
+\[
+ \frac{\sum_{a,c}|J_{ac}|^2\lambda_a^{j-1}\lambda_c^{N-j-1}}
+      {\sum_a\lambda_a^N},\qquad 1\le j<N .
+\]
+This follows by integrating the two marked layers in the periodic trace. The kernel is bounded, $\lambda_a\ge0$, and zeroth powers equal one. Pairing the terms $(a,c)$ and $(c,a)$ shows the expression decreases up to $N/2$ since for $u\ge v\ge0$ the difference of paired weights at $j,j+1$ is
+$(u-v)(uv)^{j-1}(u^{N-2j-1}-v^{N-2j-1})\ge0$ for $j<N/2$.
+Consequently $C_j$ is positive semidefinite and its common diagonal decreases. For $h\le k\le N/2$,
+\[
+ \max_{\mathbf r}|\Cov(Y_0,Y_{(k,\mathbf r)})|
+ \le C_k(0,0)\le h^{-1}\sum_{j=1}^h C_j(0,0).
+\]
+Apply \eqref{ave} and then let $m\to\infty$. This proves Theorem~\ref{main}.
+At fixed spatial size and coupling the positive continuous transfer kernel has a simple leading eigenvalue. Finite periodic correlations converge to vacuum correlations as $N\to\infty$. For any sequence of vacuum problems choose even time lengths separately to approximate the finitely many relevant moments to error tending to zero. The periodic result applies to this diagonal sequence.
+
+\section{Scope}
+The argument uses a local ultraviolet limit to obtain decorrelation at diverging lattice distance. It gives no exponential rate in physical time. A massless Gaussian field can exhibit the same qualitative decay. In particular the proof does not control renormalized observables on fixed physical regions, arbitrary pinned endpoints, or the supremum over low-energy modes in the neutral transfer problem. An extension to such observables would require estimates on boxes increasing with the inverse spacing, whereas our fluctuation projection first fixes the test box.
+
+\paragraph{Provenance.} This research draft extends the accompanying note on coupling-window bounds. OpenAI Codex assisted with mathematical derivation and writing. No independent review, formal verification or priority claim is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{chatt} S. Chatterjee, \href{https://doi.org/10.1016/j.jfa.2016.04.032}{The leading term of the Yang--Mills free energy}, J. Funct. Anal. (2016).
+\bibitem{luscher} M. L\"uscher, Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories, Commun. Math. Phys. \textbf{54} (1977), 283--292.
+\bibitem{os} K. Osterwalder and E. Seiler, Gauge field theories on a lattice, Ann. Phys. \textbf{110} (1978), 440--471.
+\end{thebibliography}
+\end{document}
